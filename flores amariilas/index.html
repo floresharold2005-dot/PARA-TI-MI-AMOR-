@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Flores Amarillas 🌻</title>
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: yellow;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #gif-container {
+      width: 90%;
+      max-width: 500px;
+      margin-bottom: 15px;
+    }
+    img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0px 0px 15px rgba(255, 255, 0, 0.7);
+    }
+    button {
+      margin: 12px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: yellow;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: orange;
+    }
+    select {
+      margin: 10px;
+      padding: 8px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: none;
+    }
+    footer {
+      margin-top: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌻 Día de las Flores Amarillas 🌻</h1>
+
+  <div id="gif-container">
+    <img id="gif" src="Documento A4 Flores Amarillas Floral Moderno Amarillo (1).gif" alt="Flores Amarillas">
+  </div>
+
+  <button onclick="siguienteGif()">Continuar ⏭</button>
+
+  <!-- Selector de canciones -->
+  <div>
+    <label for="cancion">Elige una canción: </label>
+    <select id="cancion" onchange="cambiarCancion()">
+      <option value="">-- Selecciona --</option>
+      <option value="floricienta.mp3">Floricienta - Flores Amarillas</option>
+      <option value="bewbom.mp3">Bewbom</option>
+      <option value="coqueta.mp3">Coqueta</option>
+    </select>
+  </div>
+
+  <audio id="player" controls autoplay>
+    <source src="" type="audio/mp3">
+    Tu navegador no soporta el audio.
+  </audio>
+
+  <footer>
+    Nunca serás espectadora mi niña 💛
+  </footer>
+
+  <script>
+    // Lista de gifs
+    const gifs = [
+      "Documento A4 Flores Amarillas Floral Moderno Amarillo (1).gif",
+      "Tarjeta de Amor Collage Recortes Flores Amarillas Sencilla Amarilla.gif",
+      "Carta de Amor Flores Amarillas Acuarela Amarilla.gif"
+    ];
+    let indice = 0;
+
+    function mostrarGif() {
+      document.getElementById("gif").src = gifs[indice];
+    }
+
+    function siguienteGif() {
+      indice = (indice + 1) % gifs.length;
+      mostrarGif();
+    }
+
+    // Música
+    function cambiarCancion() {
+      const player = document.getElementById("player");
+      const cancion = document.getElementById("cancion").value;
+      if (cancion) {
+        player.src = cancion;
+        player.play();
+      }
+    }
+  </script>
+
+</body>
+</html>
